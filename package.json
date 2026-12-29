@@ -1,0 +1,1 @@
+{"type":"module","private":true,"name":"cuba-command","scripts":{"dev":"bunx serve public -l 3990","balance":"node tools/balance.mjs"}}

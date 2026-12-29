@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CUBA COMMAND: pick a side</title>
+<meta name="description" content="A browser war game across the Florida Strait. Pick USA or Cuba, run cities, power and oil, build seven kinds of weapons and fly the drones yourself. Arcade parody.">
+<meta name="theme-color" content="#07101b">
+<meta property="og:title" content="CUBA COMMAND">
+<meta property="og:description" content="Pick a side. Build drones. Take the enemy HQ. Arcade parody.">
+<meta property="og:image" content="https://cubacommand.fun/og.jpg">
+<meta property="og:url" content="https://cubacommand.fun/">
+<link rel="canonical" href="https://cubacommand.fun/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="menu">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="map" aria-label="Map of Florida and Cuba"></canvas>
+
+<header id="top" class="game">
+  <div class="bar us"><span class="who">USA</span><span class="track"><i id="hpUs"></i></span><b id="pctUs">100</b></div>
+  <div id="mid"><div id="clock">9:00</div><span id="dc">DEFCON 4</span></div>
+  <div class="bar cu"><b id="pctCu">100</b><span class="track"><i id="hpCu"></i></span><span class="who">Cuba</span></div>
+</header>
+<nav id="tools">
+  <button id="sideTab" class="game">Intel</button>
+  <button id="mute" aria-label="Sound on or off">Sound on</button>
+  <button id="pause" class="game" aria-label="Pause the game">Pause</button>
+  <button id="quit" class="game" aria-label="Quit to menu">Quit</button>
+</nav>
+<div id="xp" class="game"><span id="rank">Level 1</span><span class="track"><i></i></span></div>
+<div id="mods" class="game"></div>
+<section id="order" class="game" hidden></section>
+<section id="defcon" class="game" role="status" hidden></section>
+<section id="wire" class="game" aria-live="polite" hidden><span class="tag">War wire</span><p></p><small></small></section>
+<section id="call" class="game" hidden></section>
+<section id="draft" class="game" hidden></section>
+<div id="zoom" class="game"><button data-z="1.45" aria-label="Zoom in">+</button><button data-z=".69" aria-label="Zoom out">&minus;</button><button data-z="0">Fit</button></div>
+<button id="raid" class="game" hidden></button>
+<p id="hint" class="game" role="status"></p>
+<ol id="log" class="game" aria-label="Battle log"></ol>
+<aside id="side" class="game" aria-label="Live Intel and War Markets"></aside>
+<aside id="panel" class="game" hidden></aside>
+<footer id="dock" class="game">
+  <div id="purse">
+    <div class="res cash"><b id="cash">$0</b><small id="income"></small></div>
+    <div class="res fuel"><b id="fuel">0</b><small id="fuelRate"></small><span class="lvl"><i></i></span><s>Fuel</s></div>
+    <div class="res grid"><b id="grid">0/0</b><small id="gridNote"></small><span class="lvl"><i></i></span><s>Power</s></div>
+    <span id="ammo" title="Interceptors for manual shots"></span></div>
+  <div id="arms"></div>
+  <div id="qty" role="group" aria-label="Salvo size"><button data-q="1">1</button><button data-q="5">5</button><button data-q="99">All</button></div>
+  <div id="specials"></div>
+</footer>
+
+<div id="toast" role="status"></div>
+<section id="flight" hidden>
+  <canvas id="fhud" aria-label="Drone camera"></canvas><div id="load">Launching the wing</div>
+  <div id="stick"><button id="bBoost">Boost</button><button id="bFlare">Flare</button></div><button id="abort">Leave strike</button>
+</section>
+<main id="menu">
+  <nav id="tabs"><button data-hub="markets">War Markets</button><button data-hub="intel">Live Intel</button></nav>
+  <h1 class="sr">Cuba Command</h1>
+  <div class="deck">
+    <p class="lead">90 miles of water. Run your cities, keep the lights on, take the oil, then fly the drones in yourself.</p>
+    <div id="tug" hidden><span class="us"></span><div class="track" role="img"><i></i></div><span class="cu"></span><small></small></div>
+    <div class="sides">
+      <button class="side us" data-side="us">
+        <svg viewBox="0 0 38 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#e8eef6" d="M0 0h38v20H0z"/><path stroke="#e0454c" stroke-width="1.54" d="M0 .77h38M0 3.85h38M0 6.93h38M0 10h38M0 13.08h38M0 16.16h38M0 19.23h38"/><path fill="#2b57a8" d="M0 0h16v10.8H0z"/><g fill="#fff"><circle cx="3" cy="2.6" r=".8"/><circle cx="8" cy="2.6" r=".8"/><circle cx="13" cy="2.6" r=".8"/><circle cx="5.5" cy="5.4" r=".8"/><circle cx="10.5" cy="5.4" r=".8"/><circle cx="3" cy="8.2" r=".8"/><circle cx="8" cy="8.2" r=".8"/><circle cx="13" cy="8.2" r=".8"/></g></svg>
+        <span class="name">Play USA</span>
+        <span class="trait">Harder hits. Carrier strike, cyber op and rods from orbit.</span>
+      </button>
+      <button class="side cu" data-side="cu">
+        <svg viewBox="0 0 38 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#f2f5f9" d="M0 0h38v20H0z"/><path fill="#2b57a8" d="M0 0h38v4H0zM0 8h38v4H0zM0 16h38v4H0z"/><path fill="#e0353d" d="M0 0l17.3 10L0 20z"/><path fill="#fff" d="M5.8 6.4l.85 2.5h2.65l-2.1 1.6.8 2.5-2.2-1.5-2.2 1.5.8-2.5-2.1-1.6h2.65z"/></svg>
+        <span class="name">Play Cuba</span>
+        <span class="trait">Cheap, fast drones. Mosquito fleet, lights out and the cricket cannon.</span>
+      </button>
+    </div>
+    <div class="row">
+      <div id="level" role="group" aria-label="Difficulty"><button data-l="easy">Intern</button><button data-l="normal">General</button><button data-l="hard">Warlord</button></div>
+      <button id="rankBtn"></button>
+      <p class="fine">The game is an arcade parody: not a call to anything, no link to any government.</p>
+    </div>
+  </div>
+</main>
+
+<dialog id="medals"><header><h2></h2><button data-close>Close</button></header><div class="track"><i></i></div><div class="grid"></div></dialog>
+<dialog id="hub" aria-label="War Markets and Live Intel"><header><nav><button data-tab="markets">War Markets</button><button data-tab="intel">Live Intel</button></nav><p class="note" role="status"></p><button data-close>Back to the war</button></header><div class="body"></div></dialog>
+<dialog id="end">
+  <canvas id="card" width="1200" height="675" aria-label="Your result card"></canvas>
+  <p id="counted" role="status"></p>
+  <div class="row"><button id="again" class="go">Play again</button><button id="swap">Switch sides</button><button id="post">Post on X</button><button id="save">Save image</button><button id="toMarkets">War Markets</button></div>
+</dialog>
+<script>
+// a page opened in the seconds of a deploy can mix old and new files: load it again once
+addEventListener('error', e => { if (/does not provide an export|dynamically imported|Importing binding/.test(e.message || '') && Date.now() - (sessionStorage.ccReload || 0) > 60000) { sessionStorage.ccReload = Date.now(); setTimeout(() => location.reload(), 1500) } })
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Sofia;src:url(../public/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2);font-weight:1 1000}body{margin:0}svg{display:block}text{font:900 100px Sofia;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:17px;stroke-linejoin:round}</style>
+<!-- 1500x600. X shows only a 1250x500 window of it (measured x 125-1375, y 15-515; it may sit as low as y 50-550), so all art stays in x 135-1365, y 58-510 and only sky, sea and spare missiles run outside -->
+<svg id="b" width="1500" height="600" viewBox="0 0 1500 600"><defs><filter id="w" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="turbulence" baseFrequency=".022" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
+<rect width="1500" height="600" fill="#ff5a00"/>
+<image href="src/l_miss.png" x="140" y="74" width="232"/><image href="src/l_miss.png" x="-120" y="150" width="232"/>
+<image href="src/l_fidel.png" x="378" y="60" width="306"/><image href="src/l_trump.png" x="1020" y="60" height="440"/>
+<g filter="url(#w)"><path d="M-20 486 Q30 477 80 486 T180 486 T280 486 T380 486 T480 486 T580 486 T680 486 T780 486 T880 486 T980 486 T1080 486 T1180 486 T1280 486 T1380 486 T1480 486 T1580 486 V660 H-20Z" fill="#0500ff" stroke="#000" stroke-width="6"/></g>
+<g filter="url(#w)"><text id="t1" x="860" fill="#ff1f14">CUBA</text><text id="t2" x="860" fill="#fff">COMMAND</text><text id="t3" x="860" fill="#ffe600">$CUBACOM</text></g></svg>
+<script>document.fonts.load('900 100px Sofia').then(()=>{const f=(id,w,y)=>{const t=document.getElementById(id),z=100*w/t.getComputedTextLength();t.style.fontSize=z+'px';t.setAttribute('y',y);return z};window.z=[f('t1',338,240),f('t2',350,342),f('t3',300,432)];window.ok=1})</script>

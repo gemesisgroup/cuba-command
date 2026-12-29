@@ -1,0 +1,3 @@
+#!/bin/sh
+# sheet.sh out.jpg cols width files...
+o=$1; c=$2; w=$3; shift 3; n=$#; d=$(mktemp -d); i=0; for f in "$@"; do i=$((i+1)); cp "$f" $d/$(printf %03d $i).jpg; done; ffmpeg -v error -y -i $d/%03d.jpg -vf "scale=$w:-1,tile=${c}x$(( (n+c-1)/c )):padding=4" -frames:v 1 -update 1 "$o"; rm -r $d

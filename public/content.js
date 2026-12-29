@@ -1,0 +1,81 @@
+// Headlines are invented jokes. No real people, no real events.
+// fx: apply(g, api) runs once; mods last `t` seconds.
+export const NEWS = [
+  { h: 'Cigar prices hit a record high', s: 'Cuba earns 60% more for 25 s', side: 'cu', mod: { income: 1.6, t: 25 } },
+  { h: 'Money printer jams, technician stuck in traffic', s: 'USA earns 40% less for 20 s', side: 'us', mod: { income: .6, t: 20 } },
+  { h: 'Island grid trips again, candles sold out', s: 'Cuba has half its power for 20 s', side: 'cu', mod: { grid: .5, t: 20 } },
+  { h: 'Whole state turns the AC to maximum', s: 'USA has half its power for 20 s', side: 'us', mod: { grid: .5, t: 20 } },
+  { h: 'Tanker captain takes a wrong turn', s: 'Cuba gets 60 fuel', side: 'cu', fuel: 60 },
+  { h: 'Gas station chain donates points, all of them', s: 'USA gets 60 fuel', side: 'us', fuel: 60 },
+  { h: 'Drone budget debate enters its ninth hour', s: 'US factories at half speed for 18 s', side: 'us', mod: { prod: .5, t: 18 } },
+  { h: 'Florida man borrows a radar dish for the big game', s: 'US air defense offline for 9 s', side: 'us', jam: 9 },
+  { h: 'Goat eats the main radar cable', s: 'Cuban air defense offline for 9 s', side: 'cu', jam: 9 },
+  { h: '1957 Chevy engine fits a drone perfectly', s: 'Cuban factories run 80% faster for 22 s', side: 'cu', mod: { prod: 1.8, t: 22 } },
+  { h: 'Tech bros donate a truckload of drones', s: 'USA gets 10 drones', side: 'us', drones: 10 },
+  { h: 'Fishing fleet returns with drones, no questions asked', s: 'Cuba gets 10 drones', side: 'cu', drones: 10 },
+  { h: 'Oil goes vertical, traders screaming', s: 'Every rig pays triple for 30 s', oil: 30 },
+  { h: 'Memecoin holders fund the losing side', s: 'The weaker side gets $260', under: 260 },
+  { h: 'Weather service upgrades season to "bro what"', s: 'A hurricane forms right now', storm: true },
+  { h: 'Domino final on TV, both armies watching', s: 'Nobody can launch for 8 s', truce: 8 },
+  { h: 'Leaked: warheads were installed backwards', s: 'All hits do 40% more for 20 s', both: { dmg: 1.4, t: 20 } },
+]
+// goals from HQ: k is what the engine counts, first ones teach the game
+export const ORDERS = [
+  { id: 'plant', first: true, once: true, k: 'built', n: 1, h: 'Put up one new building', cash: 120 },
+  { id: 'rig1', first: true, once: true, k: 'rig', n: 1, h: 'Take an oil rig', fuel: 50 },
+  { id: 'city1', first: true, once: true, k: 'city', n: 1, h: 'Grow a city to get more plots', cash: 180 },
+  { id: 'up1', first: true, once: true, k: 'up', n: 1, h: 'Upgrade a plant to level 2', cash: 150 },
+  { id: 'fly', k: 'pilot', n: 1, h: 'Fly a strike yourself', cash: 200 },
+  { id: 'shot', k: 'shot', n: 12, h: 'Shoot down 12 tracks', fuel: 70 },
+  { id: 'rig2', k: 'rig', n: 2, h: 'Take two more rigs', cash: 260 },
+  { id: 'drones', k: 'hit:drone', n: 12, h: 'Land 12 drones', stock: ['cruise', 4] },
+  { id: 'cruise', need: 'cruise', k: 'hit:cruise', n: 4, h: 'Land 4 cruise missiles', cash: 240 },
+  { id: 'decoy', need: 'decoy', k: 'fire:decoy', n: 6, h: 'Send 6 decoys ahead of a raid', stock: ['drone', 12] },
+  { id: 'sea', need: 'sea', k: 'hit:sea', n: 3, h: 'Ram 3 sea drones into a harbor', cash: 260 },
+  { id: 'emp', need: 'emp', k: 'blackout', n: 1, h: 'Black out an enemy city', stock: ['drone', 14] },
+  { id: 'hyper', need: 'hyper', k: 'hit:hyper', n: 2, h: 'Land 2 hypersonics', cash: 300 },
+  { id: 'gun', at: 90, k: 'gun', n: 1, h: 'Man a gun during a raid', cash: 220 },
+  { id: 'fall', at: 120, k: 'fall', n: 1, h: 'Knock out one enemy city', cash: 320 },
+  { id: 'super', at: 200, k: 'super', n: 1, h: 'Use the superweapon', fuel: 90 },
+]
+export const CALLS = [
+  { h: 'Arms dealer on line two', s: 'He says it fell off a truck.', a: ['Pay $160, get 2 hypersonics', { cash: -160, stock: ['hyper', 2] }], b: ['Hang up', {}] },
+  { h: 'Streamer wants to film your base', s: 'Sponsored by an energy drink.', a: ['Take $240, air defense off 9 s', { cash: 240, jam: 9 }], b: ['No cameras', {}] },
+  { h: 'Mechanic found "extra" fuel', s: 'It smells like rum.', a: ['Factories +90% for 25 s, HQ loses 5%', { mod: { prod: 1.9, t: 25 }, hq: .05 }], b: ['Pour it out', {}] },
+  { h: 'Colonel offers a double or nothing', s: 'He is holding a coin with two different sides, probably.', a: ['Flip: win $320 or lose $160', { flip: [320, 160] }], b: ['Walk away', {}] },
+  { h: 'Hacker selling enemy access codes', s: 'Payment in cash only.', a: ['Pay $120, enemy air defense off 12 s', { cash: -120, foeJam: 12 }], b: ['Report him', { cash: 40 }] },
+  { h: 'Man with a tanker, no paperwork', s: 'He wants to be gone in ten minutes.', a: ['Pay $110, get 90 fuel', { cash: -110, fuel: 90 }], b: ['Let him sail', {}] },
+  { h: 'Warehouse clerk miscounted', s: 'You have more missiles than you thought.', a: ['Take 5 cruise missiles', { stock: ['cruise', 5] }], b: ['Sell them for $210', { cash: 210 }] },
+]
+// n = strength of a normal card; gold cards are twice as strong
+export const PERKS = {
+  swarm:  { name: 'Swarm brain', icon: 'drone', k: 'droneDmg', n: .25, say: n => `Drones hit ${n}% harder` },
+  punch:  { name: 'Heavy warheads', icon: 'cruise', k: 'missileDmg', n: .2, say: n => `Missiles hit ${n}% harder` },
+  clock:  { name: 'Night shift', icon: 'plant', k: 'prod', n: .2, say: n => `Factories run ${n}% faster` },
+  wallet: { name: 'Fat wallet', icon: 'cash', k: 'income', n: .2, say: n => `Income up ${n}%` },
+  nerves: { name: 'Steady hands', icon: 'sam', k: 'reload', n: .35, say: n => `Interceptors reload ${n}% faster` },
+  arms:   { name: 'Long arms', icon: 'radar', k: 'range', n: .2, say: n => `Air defense reaches ${n}% further` },
+  paint:  { name: 'Stealth paint', icon: 'hyper', k: 'stealth', n: .15, say: n => `Enemy air defense misses ${n}% more` },
+  bunker: { name: 'Fresh concrete', icon: 'hq', k: 'armor', n: .12, say: n => `Your bases take ${n}% less damage` },
+  ace:    { name: 'Flight school', icon: 'fpv', k: 'pilot', n: .4, say: n => `Piloted strikes do ${n}% more, reload faster` },
+  fuel:   { name: 'Fuel smugglers', icon: 'oil', k: 'fuel', n: .35, say: n => `${n}% more fuel` },
+  grid:   { name: 'Fresh wiring', icon: 'power', k: 'grid', n: .25, say: n => `Power stations give ${n}% more` },
+  build:  { name: 'Cousin in construction', icon: 'dock', k: 'build', n: .1, say: n => `Building and upgrades ${n}% cheaper` },
+  oil:    { name: 'Oil baron', icon: 'rig', k: 'oil', n: .5, say: n => `Rigs pay ${n}% more` },
+  hot:    { name: 'Hotline', icon: 'boat', k: 'cd', n: .25, say: n => `Special strikes recharge ${n}% faster` },
+}
+export const MEDALS = {
+  win:     { name: 'Situation handled', say: 'Win a match', icon: 'hq' },
+  both:    { name: 'Double agent', say: 'Win as USA and as Cuba', icon: 'radar' },
+  clean:   { name: 'Untouched', say: 'Win without losing a base', icon: 'wall' },
+  fast:    { name: 'Speedrun', say: 'Win in under five minutes', icon: 'hyper' },
+  warlord: { name: 'Bigger warlord', say: 'Win on Warlord', icon: 'cruise' },
+  triple:  { name: 'Three for three', say: 'Hit with every drone of a strike', icon: 'drone' },
+  night:   { name: 'Night shift', say: 'Hit a target at night', icon: 'bulb' },
+  storm:   { name: 'Bad weather pilot', say: 'Hit a target in a hurricane', icon: 'heli' },
+  wall:    { name: 'Not today', say: 'Man the gun and stop a whole raid of 8', icon: 'gun' },
+  eyes:    { name: 'Sharp eyes', say: 'Reach a x10 streak on the map', icon: 'sam' },
+  oil:     { name: 'Oil tycoon', say: 'Hold all five rigs at once', icon: 'rig' },
+  flip:    { name: 'Two-sided coin', say: 'Win the double or nothing', icon: 'crate' },
+}
+export const RANKS = [['Recruit', 0], ['Private', 200], ['Corporal', 600], ['Sergeant', 1300], ['Lieutenant', 2500], ['Captain', 4200], ['Major', 6500], ['Colonel', 9500], ['General', 14000], ['Legend', 20000]]

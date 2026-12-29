@@ -1,0 +1,23 @@
+.env
+.dev.vars
+.wrangler/
+node_modules/
+.env.*
+!.env.example
+*.log
+__pycache__/
+# internal notes
+PLAN.md
+film/PLAN.md
+film/POST.md
+# heavy build leftovers, all rebuilt from models/*.js and film/*.js
+models/build/
+models/maps/
+models/icons/
+src-assets/
+film/out/
+brand/src/
+models/paths.js
+brand/preview*.png
+brand/avatar_*
+!brand/avatar_final.png
